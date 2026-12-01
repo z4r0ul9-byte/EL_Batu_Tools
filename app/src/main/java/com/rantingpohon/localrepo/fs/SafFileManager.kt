@@ -429,7 +429,8 @@ class SafFileManager(private val context: Context) {
             return@withContext Result.failure(IOException("Tidak ada izin rename"))
         }
 
-        val item = DocumentFile.fromSingleUri(context, itemUri)
+        val item = DocumentFile.fromTreeUri(context, itemUri)
+            ?: DocumentFile.fromSingleUri(context, itemUri)
             ?: return@withContext Result.failure(IOException("Item sudah tidak ada"))
         if (!item.exists()) {
             return@withContext Result.failure(IOException("Item sudah hilang, silakan refresh"))
@@ -444,8 +445,8 @@ class SafFileManager(private val context: Context) {
         }
 
         return@withContext try {
-            val ok = item.renameTo(trimmed)
-            if (ok) Result.success(Unit)
+            val newUri = DocumentsContract.renameDocument(context.contentResolver, item.uri, trimmed)
+            if (newUri != null) Result.success(Unit)
             else Result.failure(IOException("Sistem menolak rename (nama tidak valid atau konflik)"))
         } catch (e: Exception) {
             Result.failure(IOException(e.message ?: "Gagal melakukan rename"))
