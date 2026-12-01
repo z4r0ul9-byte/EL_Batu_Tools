@@ -1,0 +1,10 @@
+<resources>
+    <color name="gh_bg">#0D1117</color>
+    <color name="gh_surface">#161B22</color>
+    <color name="gh_border">#30363D</color>
+    <color name="gh_text_primary">#E6EDF3</color>
+    <color name="gh_text_secondary">#8B949E</color>
+    <color name="gh_accent">#2F81F7</color>
+    <color name="gh_green">#238636</color>
+    <color name="gh_danger">#DA3633</color>
+</resources>
