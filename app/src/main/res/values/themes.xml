@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.LocalRepoManager" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/gh_bg</item>
+        <item name="colorPrimary">@color/gh_accent</item>
+        <item name="colorSurface">@color/gh_surface</item>
+    </style>
+</resources>
